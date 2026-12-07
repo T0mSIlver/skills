@@ -116,7 +116,7 @@ codex_model=${CROSS_REVIEW_CODEX_MODEL:-gpt-6.2-sol}
 # The model each reviewer runs; a review is reused only by the same model.
 model_of() {
   case $1 in
-    glm) echo zai-coding-plan/glm-5.3 ;;
+    glm) echo zai-coding-plan/glm-5.4 ;;
     codex) echo "$codex_model" ;;
   esac
 }

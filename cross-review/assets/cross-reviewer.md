@@ -1,7 +1,7 @@
 ---
 description: Read-only reviewer for cross-review. Reports findings as JSON; never edits.
 mode: all
-model: zai-coding-plan/glm-5.3
+model: zai-coding-plan/glm-5.4
 permission:
   edit: deny
   bash: allow
