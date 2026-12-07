@@ -67,11 +67,11 @@ xr --vendor auto
 
 # The same with the vendor and model recorded.
 runs=$tmp/runs3
-fake_run glm-run "$head feature whole glm zai-coding-plan/glm-5.3"
+fake_run glm-run "$head feature whole glm zai-coding-plan/glm-5.4"
 xr --vendor codex
 [ -f "$CODEX_RAN" ] || fail "--vendor codex reused the GLM review: $out"
 runs=$tmp/runs4
-fake_run glm-run "$head feature whole glm zai-coding-plan/glm-5.3"
+fake_run glm-run "$head feature whole glm zai-coding-plan/glm-5.4"
 xr --vendor auto
 [[ $out == *"summary of glm-run"* ]] || fail "--vendor auto did not reuse GLM's review: $out"
 
