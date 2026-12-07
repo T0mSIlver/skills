@@ -29,7 +29,7 @@ echo "Add f." > "$tmp/brief"
 rc=0; out=$(cd "$repo" && "$script" --brief "$tmp/brief" --base main 2>&1) || rc=$?
 [ "$rc" = 5 ] || fail "handoff exited $rc: $out"
 [ ! -e "$tmp/cli-ran" ] || fail "a reviewer CLI ran in a T3 session"
-[[ $out == *'model: "zai-coding-plan/glm-5.3"'* ]] || fail "no GLM target in: $out"
+[[ $out == *'model: "zai-coding-plan/glm-5.4"'* ]] || fail "no GLM target in: $out"
 run=$(sed -n 's/.*cross-review --ingest //p' <<< "$out")
 [ -f "$run/tree/f" ] || fail "the frozen copy is gone after the handoff"
 grep -q "$run/prompt.md" "$run/t3-task.md" || fail "the task does not point at the prompt"
@@ -46,7 +46,7 @@ rc=0; out=$("$script" --ingest "$run" 2>&1) || rc=$?
 [ "$rc" = 0 ] || fail "ingest exited $rc: $out"
 [[ $out == *"cross-review by glm"*"patch is incorrect"*"[P1] f:2 bad b"* ]] || fail "wrong summary: $out"
 [ ! -e "$run/tree" ] || fail "ingest left the frozen copy"
-grep -q " glm zai-coding-plan/glm-5.3$" "$run/reviewed" || fail "the review is not recorded as GLM's"
+grep -q " glm zai-coding-plan/glm-5.4$" "$run/reviewed" || fail "the review is not recorded as GLM's"
 
 # The next run reuses it instead of handing off again.
 rc=0; out=$(cd "$repo" && "$script" --brief "$tmp/brief" --base main 2>&1) || rc=$?
