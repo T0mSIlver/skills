@@ -27,7 +27,7 @@ fetching fails because credentials or the network are unavailable, the sync
 still updates the native folders from the current local checkout. It updates
 only skills managed by this repo and leaves unrelated local skills alone. It
 also installs skill-managed helper commands, such as `cross-review` and
-`install-claude-rc-server-service.sh`, into `~/.local/bin`.
+`codex-limits`, into `~/.local/bin`.
 
 The timer, `skills-toggle`, `skills-tui`, and `skills-pr` all run `scripts/sync-skills.sh`
 from the local checkout, and nothing but a manual pull updates that checkout.
@@ -84,7 +84,7 @@ machines are unaffected. One rule per line:
 ```text
 quota                             # off for every agent
 claude:cross-review               # off for Claude Code only
-codex:claude-remote-control-server
+codex:test-audit
 ```
 
 `skills-tui` is the same grid, interactive — arrows or `hjkl` to move, space
@@ -96,9 +96,9 @@ skills — on/off per agent, this machine only
 space toggle · a row · w apply · r reload · q quit
 
 SKILL                          claude    codex    opencode    pi
-claude-remote-control-server     on        off       off       off
 cross-review                     off       on        on        on
 quota                            off*      on        on        on
+test-audit                       on        off       on        on
 
 1 unapplied change — w to apply · rules: ~/.config/skills-sync/disabled
 ```
@@ -162,11 +162,6 @@ skills-pr --discard <skill>
 skills-toggle list
 skills-toggle disable <skill> [--agent claude|codex|opencode|pi]
 skills-tui
-install-claude-rc-server-service.sh
-DRY_RUN=1 refresh-claude-rc-servers.sh
 systemctl --user status skills-sync.timer
-systemctl --user status claude-rc-skills.service
-systemctl --user status claude-rc-refresh.timer
 journalctl --user -u skills-sync.service -n 80 --no-pager
-journalctl --user -u claude-rc-skills.service -n 80 --no-pager
 ```
