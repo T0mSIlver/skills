@@ -99,7 +99,6 @@ phone app for decisions. They are here to read and adapt.
 | [`correct`](correct/SKILL.md) | A correction made twice, or a finding seen twice, becomes the highest check that catches it (type, lint, test, verifier rule, doc), proven to fail on the past mistake, in a rule → check table. Adapted from pstack |
 | [`cross-review`](cross-review/SKILL.md) | Review of a committed change by another vendor's model, launched before CI and the PR body so it runs while they do, with a rubric that keeps false positives down |
 | [`quota`](quota/SKILL.md) | What each usage window means, which model spends it, and a queue that fills every Codex window before it resets |
-| [`claude-remote-control-server`](claude-remote-control-server/SKILL.md) | A `claude remote-control` server per repo, run as a systemd service so it's always up |
 | [`unnarrate`](unnarrate/SKILL.md) | Deletes text that narrates itself: comments that repeat the code, tooltips that repeat the label, PR bullets that repeat the diff |
 | [`docs-review`](docs-review/SKILL.md) | Edits a project's docs: checks each claim against the code, keeps each fact on one page and each behaviour in one sentence, and trims |
 | [`one-term`](one-term/SKILL.md) | One behaviour, one term: each thing keeps one term in docs, UI copy, PR bodies, comments and replies, a sentence that must repeat is copied word for word, and a term changes only for a different thing, a different context or a stated reason |

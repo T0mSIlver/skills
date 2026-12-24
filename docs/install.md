@@ -17,7 +17,6 @@ npx skills add T0mSIlver/skills -a claude-code -a codex -g -y # everything, glob
 /plugin marketplace add T0mSIlver/skills
 /plugin install owner-workflow@t0msilver-skills    # owner-charter and the skills that carry it out
 /plugin install cli-delegation@t0msilver-skills    # cross-review
-/plugin install remote-control-server@t0msilver-skills  # claude-remote-control-server
 /plugin install unnarrate@t0msilver-skills
 /plugin install test-audit@t0msilver-skills
 /plugin install docs-review@t0msilver-skills
@@ -104,10 +103,6 @@ localvoxtral's AGENTS.md reports it carries no co-author lines.
 Neither install method runs scripts. Skills that need more than their folder
 list the requirement in their `compatibility:` frontmatter:
 
-- `claude-remote-control-server` creates a user systemd service with its
-  `scripts/install-claude-rc-server-service.sh`. The agent runs that script
-  during setup, not at install time. The script also enables a shared timer
-  that restarts servers still running an old CLI after an auto-update.
 - `cross-review` needs opencode or Codex installed and logged in.
 
 ## Turning skills off on one machine

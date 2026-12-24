@@ -36,8 +36,6 @@ DEST_AGENTS=(claude codex opencode pi)
 DISABLED_FILE="${SKILLS_DISABLED_FILE:-${XDG_CONFIG_HOME:-$HOME/.config}/skills-sync/disabled}"
 
 HELPER_SPECS=(
-  "claude-remote-control-server/scripts/install-claude-rc-server-service.sh:install-claude-rc-server-service.sh"
-  "claude-remote-control-server/scripts/refresh-claude-rc-servers.sh:refresh-claude-rc-servers.sh"
   "cross-review/scripts/cross-review:cross-review"
   "quota/scripts/codex-limits:codex-limits"
   "quota/scripts/quota-queue:quota-queue"

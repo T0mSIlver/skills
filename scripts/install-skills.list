@@ -1,12 +1,6 @@
 blast-radius/LICENSE
 blast-radius/SKILL.md
 blast-radius/reference/sources.md
-claude-remote-control-server/SKILL.md
-claude-remote-control-server/agents/openai.yaml
-claude-remote-control-server/reference/cli-updates.md
-claude-remote-control-server/reference/web-spawn-permission-mode.md
-claude-remote-control-server/scripts/install-claude-rc-server-service.sh
-claude-remote-control-server/scripts/refresh-claude-rc-servers.sh
 correct/LICENSE
 correct/SKILL.md
 correct/reference/sources.md
